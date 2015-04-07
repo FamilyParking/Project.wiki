@@ -1,0 +1,9 @@
+Dealing with bluetooth in iOS has became quite hard since Apple made the bluetooth framework private. 
+This for the iBeacon and the BLE arrive.
+### But why?
+Ibeacon, if you don't know how they work give a look at wikipedia, can work only with apps that known the iBeacon UUID. This means that an app can work only with a predeterminated group of iBeacon, because you have to manually add the UUID. Using the bluetooth framework, someone may discover on realtime the ibeacon UUID, and in realtime modify the app in order to extend compatibility. How to solve this problem? Making the framework private? It may be an idea...
+This means that on iOS we can not work as on android: we cannot check which device is connected(or disconnected) by bluetooth. 
+### The solution?
+As Apple wants, we suggest you to buy a simple iBeacon (no more than 15$). With an iBeacon, it will be incredibly easy to connect it with familyparking and completely automatize the parking detection.
+### The bad solution.
+Using the audio framework, we may make the iphone think that the autos bluetooth is an headphone. When the headphone is disconnected(or the car is stopped) we can receive a callback and make some work(like updating the car position). But this solution is not admitted due to the apple policies on background services, because we ask the permission for the audio background but we actually use the positioning background. This means that this app version will never be accepted by Apple, and so we cannot distribuite packet of this version on legal platforms. We don't know if we will release the code of this version, but you may give a look at some old commit or comment. However implementing this function doesn't require more than 200 lines of code. Good look!
