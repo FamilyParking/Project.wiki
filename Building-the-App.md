@@ -2,5 +2,5 @@
 If you have the last android studio version and all the android sdk packages updated, it should compile just out of the box. In same cases, depending on your configuration, you will not see the map. This is because when you build the app you use your certificate for signing the apk, and google maps api checks the app fingerprint in order to count how many queries arrives from your app. So, if you want to build your working app version, simply check your logcat while opening the app: google will tell you anything you have to do. Or otherwise send us an email!
 # iOS
 First of all: check if you xCode version is 6.3. The last online version works correctly with version. Since Apple is updating the swift syntax more or less every 2 weeks, with other versions you may find some errors due to newer or older swift version. They should be related to syntax, so very easy fixable. However we will fix them asap.
-## Facebook SDK
+### Facebook SDK
 In order to allow the Facebook login, we had to link the Facebook sdk in our app. Following their instructions, we didn't packaged the sdk in the project, but er only linked them. This means that you have to download and install the Facebook sdk, and then relink the 3 libraries that would appear red in extLib.
